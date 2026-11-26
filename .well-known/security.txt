@@ -1,0 +1,6 @@
+Contact: mailto:security@foilbird.com
+Contact: https://github.com/foilbird/foilbird/security/advisories/new
+Expires: 2027-11-26T00:00:00.000Z
+Policy: https://github.com/foilbird/foilbird/blob/main/SECURITY.md
+Canonical: https://foilbird.com/.well-known/security.txt
+Preferred-Languages: en

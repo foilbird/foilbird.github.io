@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Foilbird OS</title>
+<meta name="description" content="Foilbird OS: an immutable, API-managed operating system for Kubernetes nodes.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<div class="brandline"><a class="word" href="#">foilbird</a></div>
+<nav><a href="https://github.com/foilbird/foilbird#documents">Docs</a> <a href="https://github.com/foilbird/foilbird/releases">Releases</a> <a class="btn" href="https://github.com/foilbird/foilbird">GitHub</a></nav>
+</div>
+</header>
+<main id="main">
+<div class="hero-bg">
+<section class="hero wrap">
+<div class="pill-row"><p class="pill"><span class="dot"></span>v1-alpha · open source · Apache-2.0</p></div>
+<div class="hero-text">
+
+<h1><span class="h-a">Less to manage.</span><br><span class="h-b">More to control.</span></h1>
+<p class="lead">An immutable, API-managed operating system for Kubernetes nodes, assembled from unmodified Debian&nbsp;13 packages.</p>
+<p class="cta"><a class="btn btn-main" href="https://github.com/foilbird/foilbird">View source</a> <a class="btn" href="https://github.com/foilbird/foilbird#documents">Read the docs</a></p>
+</div>
+
+</section>
+</div>
+
+<section class="wrap panel">
+<div class="panel-head"><span>FIG. 1 · ARCHITECTURE</span><span>v1-alpha · source and build recipes only · tested in virtual machines, not on hardware · GPU support experimental</span></div>
+<figure class="fig">
+<div class="fig-scroll">
+<svg class="diagram" viewBox="0 0 760 590" role="img" aria-labelledby="dtitle ddesc" xmlns="http://www.w3.org/2000/svg">
+<title id="dtitle">Foilbird OS architecture</title>
+<desc id="ddesc">API clients reach the node agent over mutual TLS. The agent exposes a typed API without exec. Below it: the Kubernetes node profile and, planned, a container host profile, all on an immutable OS base. Planned parts: AI agent, MCP adapter, container host.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+<text class="d-label" x="20" y="16">API CLIENTS</text>
+<rect class="d-box" x="20" y="28" width="160" height="56" rx="6"/>
+<text class="d-t d-strong" x="100.0" y="53.0" text-anchor="middle">operator</text>
+<text class="d-t d-small" x="100.0" y="69.0" text-anchor="middle">foilctl</text>
+<rect class="d-box" x="200" y="28" width="160" height="56" rx="6"/>
+<text class="d-t d-strong" x="280.0" y="53.0" text-anchor="middle">controller</text>
+<text class="d-t d-small" x="280.0" y="69.0" text-anchor="middle">CI</text>
+<rect class="d-box" x="380" y="28" width="160" height="56" rx="6"/>
+<text class="d-t d-strong" x="460.0" y="53.0" text-anchor="middle">reader</text>
+<text class="d-t d-small" x="460.0" y="69.0" text-anchor="middle">monitoring</text>
+<rect class="d-box d-planned" x="580" y="28" width="160" height="64" rx="6"/>
+<text class="d-t d-strong" x="660.0" y="57.0" text-anchor="middle">AI agent</text>
+<text class="d-tag" x="660.0" y="73.0" text-anchor="middle">PLANNED</text>
+<rect class="d-box d-planned" x="580" y="130" width="160" height="64" rx="6"/>
+<text class="d-t d-strong" x="660.0" y="159.0" text-anchor="middle">MCP adapter</text>
+<text class="d-tag" x="660.0" y="175.0" text-anchor="middle">PLANNED</text>
+<path class="d-edge" d="M 100 84 V 150"/>
+<path class="d-edge" d="M 280 84 V 150"/>
+<path class="d-edge" d="M 460 84 V 150"/>
+<path class="d-edge" d="M 100 150 H 460"/>
+<path class="d-edge" d="M 280 150 V 236" marker-end="url(#arr)"/>
+<rect class="d-chip" x="292" y="176" width="176" height="36" rx="4"/>
+<text class="d-t d-small" x="380" y="190" text-anchor="middle">gRPC + mutual TLS</text>
+<text class="d-t d-small" x="380" y="205" text-anchor="middle">role from client certificate</text>
+<path class="d-edge d-planned" d="M 660 92 V 128" marker-end="url(#arr)"/>
+<path class="d-edge d-planned" d="M 660 194 V 268 H 422" marker-end="url(#arr)"/>
+<rect class="d-node" x="10" y="226" width="740" height="354" rx="10"/>
+<text class="d-label" x="24" y="246">NODE</text>
+<rect class="d-box d-key" x="140" y="238" width="280" height="62" rx="6"/>
+<text class="d-t d-strong" x="280.0" y="266.0" text-anchor="middle">foil-agent</text>
+<text class="d-t d-small" x="280.0" y="282.0" text-anchor="middle">typed API · no exec · every call audited</text>
+<path class="d-edge" d="M 280 300 V 336" marker-end="url(#arr)"/>
+<path class="d-edge d-planned" d="M 420 290 H 600 V 336" marker-end="url(#arr)"/>
+<rect class="d-group" x="24" y="338" width="490" height="102" rx="8"/>
+<text class="d-label" x="38" y="358">KUBERNETES NODE PROFILE</text>
+<rect class="d-box" x="38" y="368" width="200" height="58" rx="6"/>
+<text class="d-t d-strong" x="138.0" y="402.0" text-anchor="middle">control plane</text>
+<rect class="d-box" x="252" y="368" width="248" height="58" rx="6"/>
+<text class="d-t d-strong" x="376.0" y="394.0" text-anchor="middle">worker</text>
+<text class="d-t d-small" x="376.0" y="410.0" text-anchor="middle">GPU variant: experimental</text>
+<rect class="d-box d-planned" x="530" y="338" width="206" height="102" rx="6"/>
+<text class="d-t d-strong" x="633.0" y="378.0" text-anchor="middle">container host</text>
+<text class="d-t d-small" x="633.0" y="394.0" text-anchor="middle">rootless runtime</text>
+<text class="d-tag" x="633.0" y="410.0" text-anchor="middle">PLANNED</text>
+<rect class="d-group d-base" x="24" y="456" width="712" height="110" rx="8"/>
+<text class="d-label" x="38" y="476">IMMUTABLE OS BASE</text>
+<rect class="d-box" x="38" y="488" width="162" height="62" rx="6"/>
+<text class="d-t d-strong" x="119.0" y="516.0" text-anchor="middle">no SSH</text>
+<text class="d-t d-small" x="119.0" y="532.0" text-anchor="middle">no shell</text>
+<rect class="d-box" x="212" y="488" width="162" height="62" rx="6"/>
+<text class="d-t d-strong" x="293.0" y="516.0" text-anchor="middle">read-only /usr</text>
+<text class="d-t d-small" x="293.0" y="532.0" text-anchor="middle">signed dm-verity</text>
+<rect class="d-box" x="386" y="488" width="162" height="62" rx="6"/>
+<text class="d-t d-strong" x="467.0" y="516.0" text-anchor="middle">Secure Boot</text>
+<text class="d-t d-small" x="467.0" y="532.0" text-anchor="middle">TPM-bound /var</text>
+<rect class="d-box" x="560" y="488" width="162" height="62" rx="6"/>
+<text class="d-t d-strong" x="641.0" y="516.0" text-anchor="middle">A/B updates</text>
+<text class="d-t d-small" x="641.0" y="532.0" text-anchor="middle">automatic rollback</text>
+</svg>
+</div>
+<figcaption><p class="legend"><span class="lg lg-solid">in v1-alpha</span> <span class="lg lg-dash">planned, not in v1-alpha</span></p></figcaption>
+</figure>
+</section>
+<section class="wrap">
+<p class="eyebrow">WHAT V1-ALPHA DOES</p>
+<div class="grid">
+<article class="feat"><h3>API only</h3><p>Nodes are managed through a typed gRPC API over mutual TLS: <code>foilctl</code> talks to <code>foil-agent</code>. The client's role comes from its certificate, every call has an access level and is audited. There is no exec.</p></article>
+<article class="feat"><h3>Nothing to log in to</h3><p>No SSH, no console login, no shell or interpreters, no package manager on the node.</p></article>
+<article class="feat"><h3>Verified, read-only system</h3><p><code>/usr</code> is erofs on signed dm-verity; <code>/</code> and <code>/etc</code> are tmpfs. Only <code>/var</code> keeps state, encrypted with LUKS2 and bound to the TPM. Secure Boot with your own keys, measured boot, signed kernel modules.</p></article>
+<article class="feat"><h3>Signed A/B updates</h3><p>Signed, verified A/B updates with your own keys. Automatic rollback if a new release fails to boot or pass health checks. Nothing updates by itself: an update starts through the API and means a reboot.</p></article>
+</div>
+<p class="escape">Even root on the node cannot rewrite the system: <code>/usr</code> and the boot chain are signed and verified, and containers, even privileged ones, cannot load kernel modules or reboot the host. A privileged pod is still root on the node: the cluster's admission policy is the boundary.</p>
+</section>
+<div class="onnode-band">
+<section class="wrap onnode">
+<div class="onnode-text">
+<p class="eyebrow">ON THE NODE</p>
+<h2>What a node keeps, and what it doesn't.</h2>
+<p>Only <code>/var</code> survives a reboot, and it is encrypted with LUKS2 and bound to the TPM. <code>/usr</code> is
+read-only on signed dm-verity; changes to <code>/</code> and <code>/etc</code> are gone after a reboot.</p>
+<p>The only way to manage the node is the agent's API: mutual TLS, a role from the client certificate, an access
+level and an audit record for every call.</p>
+</div>
+<aside class="readout" aria-label="What is on the node">
+<p class="ro-head"><span>NODE READOUT</span><span class="ro-ver">v1-alpha</span></p>
+<dl>
+<dt>ssh</dt><dd class="no">none</dd>
+<dt>console login</dt><dd class="no">none</dd>
+<dt>shell</dt><dd class="no">none</dd>
+<dt>package manager</dt><dd class="no">none</dd>
+<dt>/usr</dt><dd>read-only · dm-verity</dd>
+<dt>/ and /etc</dt><dd>tmpfs · gone on reboot</dd>
+<dt>/var</dt><dd>LUKS2 · TPM-bound</dd>
+<dt>management</dt><dd>gRPC · mTLS · audited</dd>
+<dt>updates</dt><dd>A/B · auto-rollback</dd>
+</dl>
+</aside>
+</section>
+</div>
+<section class="wrap two">
+<div><p class="eyebrow">WHERE IT'S GOING</p><ul class="going">
+<li>AI agents as API clients, through an MCP adapter derived from the API — never a path to a shell.</li>
+<li>A container host profile with a rootless container runtime.</li>
+<li>GPU nodes validated on real hardware.</li>
+</ul>
+<p class="note">No dates: planned items are not part of v1-alpha.</p></div>
+<div><p class="eyebrow">STATUS AND LIMITS</p><p>v1-alpha is not for production use. It was tested in QEMU/KVM virtual machines with Secure Boot and a software TPM, never on bare metal. The GPU driver is built but has not run on a GPU. The project publishes no images and no keys: you build with your own.</p></div>
+</section>
+<section class="wrap two">
+<div><p class="eyebrow">LINKS</p><ul class="links"><li><a href="https://github.com/foilbird/foilbird">Source on GitHub</a></li><li><a href="https://github.com/foilbird/foilbird#documents">Documentation</a></li><li><a href="https://github.com/foilbird/foilbird/releases">Releases</a></li><li><a href="https://github.com/foilbird/foilbird/blob/main/docs/release-notes/v1-alpha.md">Release notes</a></li></ul></div>
+<div><p class="eyebrow">SECURITY</p><p>Report vulnerabilities to <a href="mailto:security@foilbird.com">security@foilbird.com</a> or through <a href="https://github.com/foilbird/foilbird/security/advisories/new">GitHub private vulnerability reporting</a>.</p></div>
+</section>
+</main>
+<div class="foot-band"><div class="wrap"><footer class="foot"><p>Foilbird OS is licensed under the <a href="https://github.com/foilbird/foilbird/blob/main/LICENSE">Apache License 2.0</a>.</p>
+<p class="tm">Foilbird is not affiliated with Debian. Debian is a registered trademark owned by Software in the Public Interest, Inc.</p>
+<p class="tm">Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
+<p class="tm">Kubernetes® is a registered trademark of The Linux Foundation in the United States and/or other countries.</p>
+<p class="tm">NVIDIA and the NVIDIA logo are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.</p>
+</footer></div></div>
+</body>
+</html>
