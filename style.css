@@ -107,6 +107,8 @@ background-size:auto,48px 48px,48px 48px}
 padding-top:64px;padding-bottom:64px}
 @media (max-width:860px){.onnode{grid-template-columns:1fr;gap:32px;padding-top:40px;padding-bottom:40px}}
 .onnode .readout{background:var(--bg)}
+.diagram-wide{width:90%;min-width:720px;margin:0 auto}
+.hero .cta .btn{padding:5px 14px}
 .foot-band{border-top:1px solid var(--line);margin-top:24px}
 .foot-band .foot{border-top:0;margin-top:0}
 .onnode h2{font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.1;letter-spacing:-.03em;font-weight:700;margin:0 0 20px;
