@@ -15,7 +15,8 @@ code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(-
 .mono,.eyebrow,.panel-head,.word,.btn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .top{border-bottom:1px solid var(--line)}
 .bar{display:flex;justify-content:space-between;align-items:center;height:56px}
-.word{font-weight:600;letter-spacing:-.02em;text-decoration:none;font-size:17px}
+.word{font-weight:600;letter-spacing:-.02em;text-decoration:none;font-size:17px;display:inline-flex;align-items:center;gap:9px}
+.mark{display:block;height:1.4em;width:auto;position:relative;top:.3em}
 nav a{margin-left:20px;font-size:14px;text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--fg)}
 .btn{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:3px;font-size:13px;
